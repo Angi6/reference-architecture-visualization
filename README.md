@@ -49,4 +49,4 @@ and open http://localhost:8000.
 
 ## Version
 
-Version v0.11, December 2026. The thesis refers to this version.
+Version 1, December 2026. It is the first published version, and the thesis refers to it.
