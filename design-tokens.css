@@ -1,0 +1,47 @@
+/* Canonical design tokens for the chapter site (imported by chapters/chapter.css). */
+:root {
+  /* Legacy light-slide palette. */
+  --cap-petrol: #004666;
+  --cap-blue: #0070AD;
+  --cap-light: #17ABDA;
+  --cap-cyan: #66e4ee;
+  --ink-muted: #4c5356;
+  --surface: #f2f2f2;
+  --white: #ffffff;
+  --wave-gradient: linear-gradient(120deg, #004666 0%, #0070AD 55%, #17ABDA 100%);
+  --wave-h: linear-gradient(90deg, #004666, #0070AD 55%, #17ABDA);
+  --ink-primary: var(--cap-petrol);
+  --border-soft: #e2e8ec;
+
+  /* Dark editorial palette. */
+  --navy: #0A1E3C;
+  --navy2: #0d2649;
+  --navy3: #123064;
+  --blue: #1E7BE0;
+  --electric: #00B0F0;
+  --electric2: #38bdf8;
+  --ink: #0f172a;
+  --slate: #475569;
+  --mist: #f1f5f9;
+  --line: #e2e8f0;
+  /* Dark-surface text + glass shared across chapters (exact-value tokens for
+     colors that were previously hardcoded in many chapter files). */
+  --text-body: #c8d4e2;   /* secondary body text on dark surfaces  */
+  --text-muted: #aab9cb;  /* muted labels / source captions        */
+  --glass-border: rgba(255,255,255,.08); /* default glass card border */
+  --gold: #f5b301;
+  --green: #16a34a;
+  --amber: #f59e0b;
+  --red: #dc2626;
+
+  /* Type scale. ~1.2 ratio through the reading tier, wider leaps at the
+     display end. --fs-micro (11px) is a HARD FLOOR — nothing on-screen
+     goes below it, so there is deliberately no smaller token. */
+  --fs-micro: 11px;   /* captions, badges, sub-labels                 */
+  --fs-small: 13px;   /* dense supporting text, card body             */
+  --fs-body:  15px;   /* default body / lead paragraphs               */
+  --fs-lead:  18px;   /* emphasised lead-in                           */
+  --fs-h3:    22px;   /* sub-section title                            */
+  --fs-h2:    30px;   /* section title                                */
+  --fs-h1:    46px;   /* section opener / hero                        */
+}

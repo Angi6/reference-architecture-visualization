@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference Architecture · Hybrid Multi-Agent Systems</title>
+<!-- Version v0.11 · last update December 2026 -->
+<link rel="icon" href="logos/Capgemini_Primary_logo_Capgemini_Blue_RGB_Primary_Spade_Capgemini_White_SVG.svg">
+<link rel="stylesheet" href="ra.css">
+</head>
+<body>
+
+<header id="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <img src="logos/Capgemini_Primary_logo_Capgemini_white_RGB.svg" alt="Capgemini">
+      <span>Reference architecture</span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Chapters"></nav>
+    <div class="topbar-meta">Last update · December 2026</div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+</header>
+
+<div class="shell" id="shell">
+  <aside class="rail" aria-label="Sections">
+    <div class="rail-header">
+      <div class="rail-kicker" id="rail-kicker">Chapter 1</div>
+      <div class="rail-title" id="rail-title"></div>
+    </div>
+    <ul class="rail-nav" id="rail-nav"></ul>
+  </aside>
+
+  <main class="scroll" id="scroll">
+
+    <!-- ═════════ 1 INTRODUCTION ═════════ -->
+    <div class="chapter" data-ch="1" data-title="Introduction">
+      <section class="sec" id="how-to-read" data-num="1.0" data-name="Start here">
+        <div class="inner">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">Chapter 1</span><span class="pill">Start here</span></div>
+            <h1 class="hero">A reference architecture for hybrid multi-agent systems</h1>
+          </div>
+          <p class="overview" id="intro"></p></header>
+          <dl class="facts" id="facts"></dl>
+          <h3 class="subhead">Where to start</h3>
+          <div class="grid g3" id="roles"></div>
+          <h3 class="subhead">How to use this page</h3>
+          <p class="lede">Four symbols indicate what an element does when it is selected.</p>
+          <div class="grid g4" id="symbols"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="class-of-system" data-num="1.1" data-name="Scope">
+        <div class="inner">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">1.1</span></div>
+            <h2 class="title">Scope</h2>
+          </div>
+          <p class="overview" id="goal"></p></header>
+          <h3 class="subhead">Process families</h3>
+          <div class="grid g5" id="families"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="classification" data-num="1.2" data-name="Classification">
+        <div class="inner">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">1.2</span></div>
+            <h2 class="title">Classification</h2>
+          </div>
+          <p class="overview">The type of this reference architecture determines how a derived system applies it.</p></header>
+          <div class="grid g4" id="angelov"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="stakeholders" data-num="1.3" data-name="Stakeholders">
+        <div class="inner">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">1.3</span></div>
+            <h2 class="title">Stakeholders on two levels</h2>
+          </div>
+          <p class="overview">RA designers design the reference architecture. Technology experts and public administrations apply it on the system level and give feedback.</p></header>
+          <div class="panel"><div class="dgm sh" id="sh-graph"></div></div>
+        </div>
+      </section>
+
+      <section class="sec" id="derive" data-num="1.4" data-name="From reference architecture to derived system">
+        <div class="inner">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">1.4</span></div>
+            <h2 class="title">From reference architecture to derived system</h2>
+          </div>
+          <p class="overview">Four steps lead from the reference architecture to the architecture of a derived system.</p></header>
+          <ol class="derive" id="derive-steps"></ol>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═════════ 2 REFERENCE ARCHITECTURE ═════════ -->
+    <div class="chapter" data-ch="2" data-title="Reference Architecture">
+      <section class="sec" id="overview" data-num="2.0" data-name="Overview">
+        <div class="inner wide">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">Chapter 2</span><span class="pill">Overview</span></div>
+            <h1 class="hero">Reference Architecture</h1>
+          </div>
+          <p class="overview">The whole architecture appears on one page. Five layers carry one responsibility each, shared services run across the layers and a vertical control plane provides the trust services. Every element is interactive. The symbol ⤢ zooms into a layer, and the symbol › opens a component.</p></header>
+
+          <header class="sec-head" id="trust"><div><h2 class="title">Trust by design</h2></div>
+          <p class="overview">Trust does not constitute a separate layer. Five core trust criteria run through every layer. Each card shows on its back what the criterion means and where it comes from, and the highlight marks the components that carry it.</p></header>
+          <div class="trust-grid" id="trust-bar"></div>
+          <div class="tc-toolbar">
+            <span class="caption" id="tc-status">No criterion applied.</span>
+            <button class="btn" id="tc-clear" hidden>Clear</button>
+          </div>
+          <div class="tc-detail" id="tc-detail"></div>
+
+          <h3 class="subhead">The architecture</h3>
+          <div class="legend">
+            <span><i></i>Deterministic component</span>
+            <span><i class="agent"></i>Agentic component</span>
+            <span><i class="cp"></i>Control point</span>
+            <span><i class="cps"></i>Control plane service</span>
+            <span><i class="lg-shared"></i>Shared service across layers</span>
+            <span><b class="lg-sym">›</b>Open details</span>
+            <span><b class="lg-sym">⤢</b>Zoom into a layer</span>
+            <span><b class="lg-sym">◎</b>Select to highlight</span>
+            <span><b class="lg-arrow">⇅ ⇆</b>Interaction between components</span>
+          </div>
+          <div class="lens" id="lens" role="group" aria-label="Zoom into a layer"></div>
+          <div class="arch-wrap"><div class="arch" id="arch"></div></div>
+        </div>
+      </section>
+
+      <section class="sec" id="anatomy" data-num="2.1" data-name="Agent anatomy and archetypes" data-sub="1">
+        <div class="inner wide">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">2.1</span><span class="pill">Governed agent</span></div>
+            <h2 class="title">Agent anatomy and archetypes</h2>
+          </div>
+          <p class="overview">Every agent runs one cycle. It senses, reasons, plans and acts, and the outcome of each action informs the next cycle. A governance shell wraps the cycle and carries the trust mechanisms. Every arrow that leaves the shell passes a checkpoint.</p></header>
+          <div class="panel"><div class="dgm anat" id="anat-graph"></div></div>
+          <div class="tri" id="anat-tri"></div>
+
+          <h3 class="subhead">Archetypes</h3>
+          <p class="lede">The access matrix separates the archetypes by their responsibility. The governance shell of each archetype permits only what this responsibility requires, namely what the agent reads, what it writes and which effect it may cause. Only the action agent writes to case records.</p>
+          <div class="am" id="archetypes"></div>
+          <p class="caption am-legend"><span><i class="ax r"></i>Reads</span><span><i class="ax w"></i>Writes</span><span><i class="ax none"></i>No access</span><span>The oversight focus is a default, while the oversight tier is set for each step <span class="tag" data-ref="DP-06" role="button" tabindex="0">DP-06</span></span></p>
+
+          <h3 class="subhead">From archetype to archetype instance</h3>
+          <div class="panel"><div class="dgm lvl" id="lvl-graph"></div></div>
+          <p class="caption" style="margin-top:10px">The archetype is neutral to the process family, which enters at the template.</p>
+        </div>
+      </section>
+
+      <section class="sec" id="orchestration" data-num="2.2" data-name="Orchestration and interaction" data-sub="1">
+        <div class="inner wide">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">2.2</span><span class="pill">Who steers, who works, how they talk</span></div>
+            <h2 class="title">Orchestration and interaction</h2>
+          </div>
+          <p class="overview">The workflow engine owns the process. An optional orchestrator agent plans a subflow, and specialized worker agents do the work. Each step gets the least autonomy that suffices.</p></header>
+
+          <h3 class="subhead">A · Who steers, who works, how they talk</h3>
+          <p class="lede">Select an interaction type to highlight its edges in the diagram. A2A and MCP calls always pass the action gateway.</p>
+          <div class="itypes" id="itypes"></div>
+          <div class="panel" style="margin-top:16px"><div class="dgm ix" id="ix-graph"></div></div>
+
+          <h3 class="subhead" id="example-head">B · Example</h3>
+          <p class="lede">Select a step. Diagram A above shows who takes part, matrix C below shows the mode.</p>
+          <div id="example"></div>
+
+          <h3 class="subhead">C · Which mode a step gets</h3>
+          <div class="grid g2" id="gates"></div>
+          <div class="down">then by input and solution path</div>
+          <div class="quad-wrap">
+            <div></div>
+            <div class="quad-axis-x"><span>Path fixed in advance</span><span>Path planned at runtime</span></div>
+            <div class="quad-axis-y">Structured · Unstructured</div>
+            <div class="quad" id="quad"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="control-plane" data-num="2.3" data-name="Control plane" data-sub="1">
+        <div class="inner wide">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">2.3</span><span class="pill">Shared trust services</span></div>
+            <h2 class="title">Control plane</h2>
+          </div>
+          <p class="overview">Seven services decide. A control point in every layer enforces their decisions and owns no rule itself. Select a step of one call or a service to see what it asks and what happens when the answer is no.</p></header>
+          <h3 class="subhead">Life of one call</h3>
+          <ol class="call-strip" id="call-strip"></ol>
+          <div class="panel" style="margin-top:18px"><div class="dgm cpx" id="cp-graph"></div></div>
+          <div class="cpx-detail" id="cp-detail"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="data-plane" data-num="2.4" data-name="Data and semantics" data-sub="1">
+        <div class="inner">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">2.4</span><span class="pill">Read and write paths</span></div>
+            <h2 class="title">Data and semantics</h2>
+          </div>
+          <p class="overview">Components read grounding from the semantic layer. Data flows through one access service. Case records change only in the leading system.</p></header>
+          <div class="panel"><div class="dgm dp" id="data-graph"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═════════ 3 DESIGN PROCESS ═════════ -->
+    <div class="chapter" data-ch="3" data-title="Design process">
+      <section class="sec" id="process" data-num="3.1" data-name="Design process">
+        <div class="inner wide">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">Chapter 3</span><span class="pill">Design science · ProSA-RA</span></div>
+            <h1 class="hero">Design process</h1>
+          </div>
+          <p class="overview">From scope and sources to principles, decisions and the architecture. Evaluation feeds the next design cycle. Click a step.</p></header>
+          <div class="panel"><div class="dgm proc" id="proc-graph"></div></div>
+          <div class="proc-detail" id="proc-detail"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="tree" data-num="3.2" data-name="Traceability tree">
+        <div class="inner wide">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">3.2</span><span class="pill">Pillar → MR → DP → AD → component</span></div>
+            <h2 class="title">From requirement to component</h2>
+          </div>
+          <p class="overview">Click through the levels. The map on the right highlights every component the current selection reaches.</p></header>
+          <div class="ctree-wrap">
+            <div>
+              <div class="ctree" id="ctree"></div>
+              <div class="ctree-info" id="ctree-info"></div>
+            </div>
+            <div class="minimap" id="minimap"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="mrs" data-num="3.3" data-name="Coverage matrix">
+        <div class="inner">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">3.3</span><span class="pill">MR × DP</span></div>
+            <h2 class="title">Coverage matrix</h2>
+          </div>
+          <p class="overview">Every meta-requirement is served by at least one design principle.</p></header>
+          <div class="mx-wrap"><table class="mx" id="mx"></table></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ═════════ 4 GLOSSARY ═════════ -->
+    <div class="chapter" data-ch="4" data-title="Glossary">
+      <section class="sec" id="glossary-sec" data-num="4.1" data-name="Glossary">
+        <div class="inner">
+          <header class="sec-head"><div>
+            <div class="meta"><span class="num-tag">Chapter 4</span><span class="pill">All terms</span></div>
+            <h1 class="hero">Glossary</h1>
+          </div>
+          <p class="overview">The terms and roles of the reference architecture, with the same wording as the glossary in the thesis appendix.</p></header>
+          <div class="gloss-tools">
+            <input type="search" class="gloss-search" id="gloss-search" placeholder="Search terms and definitions" aria-label="Search the glossary" autocomplete="off">
+            <span class="caption" id="gloss-count"></span>
+          </div>
+          <div class="gloss-letters" id="gloss-letters" style="margin-bottom:14px"></div>
+          <dl class="gloss-list" id="gloss-list"></dl>
+          <p class="caption" id="gloss-empty" hidden>No term matches the search.</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+<button class="nav-toggle no-print" id="nav-toggle" aria-label="Toggle section navigation">‹</button>
+<div class="chevrons no-print">
+  <button class="chev" id="prev" aria-label="Previous section">↑</button>
+  <button class="chev" id="next" aria-label="Next section">↓</button>
+</div>
+<div id="scrim"></div>
+<aside id="drawer" aria-hidden="true"><button class="dr-close" id="dr-close" aria-label="Close">✕</button><div id="dr-body"></div></aside>
+
+<script src="ra-data.js"></script>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const byId = (arr, id) => arr.find(x => x.id === id);
+  const comp = id => byId(RA.components, id);
+  const dp = id => byId(RA.dps, id);
+  const ad = id => byId(RA.ads, id);
+  const mr = id => byId(RA.mrs, id);
+  const layerName = id => id === 'control' ? 'Control plane' : (byId(RA.layers, id) || {}).name;
+  const layerOf = c => c.cross ? 'Shared services' : layerName(c.layer);
+  const tags = (ids, cls) => ids.map(i => `<span class="tag ${cls || ''}" data-ref="${i}" role="button" tabindex="0">${i}</span>`).join('');
+  const keyNames = c => c.keys.map(k => k[0]);
+  /* every item of an enumeration starts with a capital letter */
+  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  const chip = k => `<span class="chip">${cap(k)}</span>`;
+  /* One affordance language: ↻ turn the card · › open details · ⤢ zoom into a layer */
+  const hint = s => `<span class="hint" aria-hidden="true">${s}</span>`;
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ═════ Diagram engine ═════
+     Nodes are absolutely placed HTML boxes in canvas units, edges are SVG paths in the same units.
+     --s scales fonts with the rendered width. g.svgExtra(id) adds hand-drawn SVG (rings, markers) above the edges. */
+  let uid = 0;
+  const scaleObs = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--s', e.contentRect.width / e.target.dataset.w)));
+  const MK = { n: '#7891b4', soft: '#5b7598', gold: '#F5B301', hl: '#38BDF8', ring: '#7fd0f7', events: '#B7C3D6', api: '#38BDF8', a2a: '#B39DFF', mcp: '#5FD3A0' };
+  function anchor(n, side, f = .5) {
+    return side === 'l' ? [n.x, n.y + n.h * f] : side === 'r' ? [n.x + n.w, n.y + n.h * f] : side === 't' ? [n.x + n.w * f, n.y] : [n.x + n.w * f, n.y + n.h];
+  }
+  function route(a, fs, b, ts, via, mxFix) {
+    const H = s => s === 'l' || s === 'r';
+    const pts = [a];
+    if (via) pts.push(...via);
+    else if (H(fs) && H(ts)) { if (Math.abs(a[1] - b[1]) > .5) { const mx = mxFix ?? (a[0] + b[0]) / 2; pts.push([mx, a[1]], [mx, b[1]]); } }
+    else if (!H(fs) && !H(ts)) { if (Math.abs(a[0] - b[0]) > .5) { const my = (a[1] + b[1]) / 2; pts.push([a[0], my], [b[0], my]); } }
+    else if (H(fs)) pts.push([b[0], a[1]]);
+    else pts.push([a[0], b[1]]);
+    pts.push(b);
+    return pts;
+  }
+  function renderGraph(el, g, nodeHtml, extra = []) {
+    const id = 'g' + (++uid);
+    const all = [...extra, ...g.nodes];
+    const map = Object.fromEntries(all.map(n => [n.id, n]));
+    let svg = `<svg viewBox="0 0 ${g.w} ${g.h}"><defs>
+      ${Object.entries(MK).map(([k, c]) => `<marker id="${id}-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${c}"/></marker>`).join('')}
+    </defs>`;
+    let labels = '';
+    (g.edges || []).forEach((e, i) => {
+      const A = map[e.from], B = map[e.to]; if (!A || !B) return;
+      const pts = route(anchor(A, e.fs, e.fo ?? .5), e.fs, anchor(B, e.ts, e.to_ ?? .5), e.ts, e.via, e.mx);
+      const cls = (e.cls || '') + (e.type ? ' t-' + e.type : '');
+      const mk = e.type || (cls.includes('gold') ? 'gold' : cls.includes('soft') ? 'soft' : 'n');
+      const m = `url(#${id}-${mk})`;
+      svg += `<path class="e ${cls}" data-i="${i}" data-eid="${e.id || i}" data-type="${e.type || ''}" data-from="${e.from}" data-to="${e.to}" data-mk="${mk}" marker-end="${m}"${e.both ? ` marker-start="${m}"` : ''} d="M${pts.map(p => p.join(' ')).join(' L')}"/>`;
+      if (e.label) {
+        let best = 0, L = 0;
+        for (let k = 0; k < pts.length - 1; k++) { const d = Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]); if (d > L) { L = d; best = k; } }
+        const [x1, y1] = pts[best], [x2, y2] = pts[best + 1];
+        labels += `<text class="el ${cls} ${e.hideLabel ? 'hidden' : ''}" data-i="${i}" x="${(x1 + x2) / 2 + (e.dx || 0)}" y="${(y1 + y2) / 2 - (y1 === y2 ? 10 : 0) + (e.dy || 0)}">${e.label}</text>`;
+      }
+    });
+    svg += (g.svgExtra ? g.svgExtra(id) : '') + labels + '</svg>';
+    const pct = (v, t) => (v / t * 100) + '%';
+    const nodes = all.map(n => `<div class="dgm-node ${n.cls || ''}" data-id="${n.id}"${n.comp ? ` data-comp-ref="${n.comp}" role="button" tabindex="0"` : ''} style="left:${pct(n.x, g.w)}; top:${pct(n.y, g.h)}; width:${pct(n.w, g.w)}; height:${pct(n.h, g.h)}">${nodeHtml(n)}${n.comp ? hint('›') : ''}</div>`).join('');
+    el.innerHTML = `<div class="dgm-canvas" data-w="${g.w}" style="aspect-ratio:${g.w} / ${g.h}; min-width:${g.minW || Math.round(g.w * .7)}px">${nodes}${svg}</div>`;
+    const canvas = el.firstElementChild;
+    canvas.style.setProperty('--s', (canvas.clientWidth || g.w) / g.w);
+    scaleObs.observe(canvas);
+    canvas._mk = id;
+    return canvas;
+  }
+  const basicNode = n => `${n.t ? `<div class="t">${n.t}</div>` : ''}${n.s ? `<div class="s">${cap(n.s)}</div>` : ''}${n.n ? `<div class="n">${n.n}</div>` : ''}`;
+  /* pred(path) → true highlights, false dims, null resets */
+  function markEdges(canvas, pred) {
+    $$('path.e', canvas).forEach(p => {
+      const on = pred(p);
+      p.classList.toggle('hl', on === true); p.classList.toggle('dim', on === false);
+      const m = `url(#${canvas._mk}-${on === true && !p.dataset.type ? 'hl' : p.dataset.mk})`;
+      p.setAttribute('marker-end', m); if (p.hasAttribute('marker-start')) p.setAttribute('marker-start', m);
+      const t = $(`text.el[data-i="${p.dataset.i}"]`, canvas);
+      if (t) { t.classList.toggle('dim', on === false); t.classList.toggle('on', on === true); }
+    });
+  }
+
+  /* ═════ Drawer ═════ */
+  const drawer = $('#drawer'), scrim = $('#scrim');
+  let lastFocus = null;
+  function openDrawer(html) { lastFocus = document.activeElement; $('#dr-body').innerHTML = html; drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); drawer.scrollTop = 0; $('#dr-close').focus({ preventScroll: true }); }
+  function closeDrawer() { if (!drawer.classList.contains('open')) return; drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
+  $('#dr-close').onclick = closeDrawer; scrim.onclick = closeDrawer;
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDrawer();
+    const rb = e.target.closest && e.target.closest('[role="button"]');
+    if (rb && (e.key === 'Enter' || e.key === ' ') && e.target === rb) { e.preventDefault(); rb.click(); }
+  });
+
+  const keyList = c => `<ul class="keys">${c.keys.map(([k, v]) => `<li><div><b>${cap(k)}</b><span>${v}</span></div></li>`).join('')}</ul>`;
+  function showComp(id) {
+    const c = comp(id);
+    const tcs = RA.trust.filter(t => t.comps.includes(id));
+    const kind = { det: 'Deterministic component', agent: 'Agentic component', cp: 'Control point', cps: 'Control plane service' }[c.kind];
+    openDrawer(`<div class="dr-kicker">${layerOf(c)} · ${kind}${c.optional ? ' · optional' : ''}</div>
+      ${c.question ? `<div class="dr-q">${c.question}</div>` : ''}
+      <div class="dr-title">${c.name}${c.sub ? `<small>${c.sub}</small>` : ''}</div>
+      <p class="dr-text">${c.desc}</p>
+      ${c.usedBy ? `<div class="dr-meta"><span>Used by</span>${c.usedBy}</div>` : ''}
+      ${c.phase ? `<div class="dr-meta"><span>Phase</span>${c.phase}</div>` : ''}
+      ${c.onFail ? `<div class="fail"><b>When the check fails</b>${c.onFail}</div>` : ''}
+      <div class="dr-sec"><h4>Key elements</h4>${keyList(c)}</div>
+      ${c.vp ? `<div class="vp"><b>Variation point</b>${c.vp}</div>` : ''}
+      <div class="dr-foot">
+        <span>Principles</span><div>${tags(c.dps)}</div>
+        ${c.ads.length ? `<span>Decisions</span><div>${tags(c.ads, 'ad')}</div>` : ''}
+        ${tcs.length ? `<span>Trust</span><div>${tcs.map(t => `<span class="tag tc">${t.id} ${t.name}</span>`).join('')}</div>` : ''}
+      </div>`);
+  }
+  function showDP(id) {
+    const d = dp(id);
+    const mrsOf = Object.entries(RA.mrdp).filter(([, v]) => v.includes(id)).map(([k]) => k);
+    const adsOf = RA.ads.filter(a => a.dps.includes(id));
+    const comps = RA.components.filter(c => c.dps.includes(id));
+    openDrawer(`<div class="dr-kicker">Design principle · ${d.group}</div><div class="dr-title">${d.id} ${d.title}</div>
+      <div class="principle-box">${d.principle}</div>
+      <p class="dr-text">${d.aim}</p>
+      <div class="dr-sec"><h4>Realized by</h4>${comps.map(c => `<span class="tag" data-comp-ref="${c.id}" role="button" tabindex="0">${c.kind === 'cp' ? 'Control point · ' + layerName(c.layer).replace(' layer', '') : c.name}</span>`).join('')}</div>
+      <div class="dr-foot"><span>Serves</span><div>${tags(mrsOf, 'mr')}</div>${adsOf.length ? `<span>Decisions</span><div>${tags(adsOf.map(a => a.id), 'ad')}</div>` : ''}</div>`);
+  }
+  function showAD(id) {
+    const a = ad(id);
+    const comps = RA.components.filter(c => c.ads.includes(id));
+    openDrawer(`<div class="dr-kicker">Architecture decision</div><div class="dr-title">${a.id} ${a.title}</div>
+      <div class="dr-sec"><h4>Decision</h4><p class="dr-text">${a.decided}</p></div>
+      <div class="dr-sec"><h4>Rejected</h4><p class="dr-text" style="color:var(--text-muted)">${a.rejected}</p></div>
+      <div class="dr-sec"><h4>Shapes</h4>${comps.map(c => `<span class="tag" data-comp-ref="${c.id}" role="button" tabindex="0">${c.name}${c.kind === 'cp' ? ' · ' + layerName(c.layer).replace(' layer', '') : ''}</span>`).join('')}</div>
+      <div class="dr-foot"><span>Principles</span><div>${tags(a.dps)}</div></div>`);
+  }
+  function showMR(id) {
+    const m = mr(id);
+    openDrawer(`<div class="dr-kicker">Meta-requirement · ${m.pillar}</div><div class="dr-title">${m.id} ${m.title}</div>
+      <p class="dr-text">${m.text}</p>
+      <div class="dr-sec"><h4>Served by</h4>${RA.mrdp[id].map(d => `<div class="dr-item"><span class="tag" data-ref="${d}" role="button" tabindex="0">${d}</span> <b>${dp(d).title}</b></div>`).join('')}</div>`);
+  }
+  function showArchetype(id) {
+    const a = byId(RA.archetypes, id);
+    const row = (h, v, mark) => `<div class="at-field${mark ? ' mark' : ''}"><h4>${h}</h4><p>${v}</p></div>`;
+    openDrawer(`<div class="dr-kicker">Archetype · ${a.group}</div><div class="dr-title">${a.name}</div>
+      <p class="dr-text">${a.resp}</p>
+      <div class="at-fields">${row('Reads', a.reads)}${row('Writes', a.writes)}${row('Never', a.never)}${row('Oversight focus', a.focus)}</div>
+      <div class="dr-sec"><h4>Document operations it covers</h4>${a.ops.length ? a.ops.map(chip).join('') : '<span class="caption">None. It coordinates and does not touch documents.</span>'}</div>
+      <div class="dr-sec"><h4>Runs as</h4><span class="tag" data-comp-ref="${a.id === 'orchestrator' ? 'orchestrator' : 'archetypes'}" role="button" tabindex="0">${a.id === 'orchestrator' ? 'Orchestrator agent' : 'Specialized worker agents'}</span></div>
+      <div class="dr-foot"><span>Principles</span><div>${tags(['DP-02', 'DP-06'])}</div><span>Decisions</span><div>${tags(['AD-09', 'AD-11'], 'ad')}</div></div>`);
+  }
+  const openRef = r => r.startsWith('DP') ? showDP(r) : r.startsWith('AD') ? showAD(r) : r.startsWith('MR') ? showMR(r) : null;
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-comp]'); if (c) return showComp(c.dataset.comp);
+    const cr = e.target.closest('[data-comp-ref]'); if (cr) return showComp(cr.dataset.compRef);
+    const r = e.target.closest('[data-ref]'); if (r) return openRef(r.dataset.ref);
+    const a = e.target.closest('[data-arch]'); if (a) return showArchetype(a.dataset.arch);
+  });
+
+  /* flip cards: a div with role button, so a real button can sit on its back */
+  const flipCard = (front, back, extra = '') => `<div class="flip ${extra}" role="button" tabindex="0" aria-pressed="false"><div class="flip-inner">
+      <div class="flip-face flip-front">${front}${hint('↻')}</div>
+      <div class="flip-face flip-back">${back}${hint('↻')}</div></div></div>`;
+  function bindFlips(root) {
+    $$('.flip', root).forEach(b => b.onclick = e => { if (e.target.closest('button')) return; const on = b.classList.toggle('flipped'); b.setAttribute('aria-pressed', on); });
+  }
+
+  /* ═════ Shared component card ═════
+     A card shows its name and, where they carry meaning, pinned chips (field `hl`).
+     Description and key elements appear when its layer is zoomed. */
+  const firstSentence = s => (s.match(/^.*?[.!?](?=\s|$)/) || [s])[0];
+  const compBtn = (c, extra = '') => {
+    const kind = { agent: 'agent', cp: 'cp', cps: 'cps' }[c.kind] || '';
+    const name = c.kind === 'cp' ? 'Control point' : c.name;
+    const pin = extra.includes('nopin') ? '' : (c.hl || []).map(chip).join('');
+    const more = c.kind === 'cp' ? '' : `<span class="comp-more"><span class="comp-desc">${firstSentence(c.desc)}</span>${c.hl ? '' : `<span class="comp-chips">${keyNames(c).map(chip).join('')}</span>`}</span>`;
+    return `<button class="comp ${kind} ${extra}" data-comp="${c.id}">${c.optional ? '<span class="opt">optional</span>' : ''}<span class="comp-name">${name}</span>${c.sub ? `<span class="comp-sub">${c.sub}</span>` : ''}${c.usedBy ? `<span class="used"><b>Used by</b> ${c.usedBy}</span>` : ''}${pin ? `<span class="comp-chips pin">${pin}</span>` : ''}${more}${hint('›')}</button>`;
+  };
+  const inLayer = l => RA.components.filter(c => c.layer === l && c.kind !== 'cp' && !c.cross);
+  const cpOf = l => RA.components.find(c => c.layer === l && c.kind === 'cp');
+
+  /* ═════ 1.0 How to read ═════ */
+  const H = RA.howToRead;
+  $('#intro').textContent = H.intro;
+  $('#facts').innerHTML = H.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  const demo = {
+    '↻': flipCard(`<div class="kicker">Try it</div><div class="card-title">Front of a card</div>`, `<div class="card-body">The back holds where it comes from. Turn it again to go back.</div>`, 'mini'),
+    '›': compBtn(comp('workflow'), 'nopin mini'),
+    '⤢': `<div class="mini-layer" id="mini-layer"><button class="layer-label mini" aria-pressed="false"><b>Process control layer</b><span>${byId(RA.layers, 'process').sub}</span>${hint('⤢')}</button></div>`,
+    '◎': `<div class="mini-select" id="mini-select"><div class="ms-pills">${[['agent', 'Agents'], ['det', 'Deterministic']].map(([k, n]) => `<button class="ms-pill" data-ms="${k}" aria-pressed="false">${n}${hint('◎')}</button>`).join('')}</div>
+          <div class="ms-nodes">${[['agent', 'Orchestrator agent'], ['det', 'Workflow engine'], ['agent', 'Worker agents'], ['det', 'Rule-based decision service']].map(([k, n]) => `<span class="ms-node" data-ms="${k}">${n}</span>`).join('')}</div></div>`
+  };
+  $('#symbols').innerHTML = H.symbols.map(s => `<div class="card sym-card"><div class="sym-head"><span class="sym-big" aria-hidden="true">${s.sym}</span><div><div class="card-title">${s.name}</div><div class="sym-on">${s.on}</div></div></div>
+      <div class="card-body">${s.text}</div><div class="sym-demo">${demo[s.sym]}</div></div>`).join('');
+  bindFlips($('#symbols'));
+  const mini = $('#mini-layer');
+  $('.layer-label', mini).onclick = () => { const on = mini.classList.toggle('focus'); $('.layer-label', mini).setAttribute('aria-pressed', on); };
+  let msOn = null;
+  $$('#mini-select .ms-pill').forEach(b => b.onclick = () => {
+    msOn = msOn === b.dataset.ms ? null : b.dataset.ms;
+    $$('#mini-select .ms-pill').forEach(x => { x.classList.toggle('active', x.dataset.ms === msOn); x.setAttribute('aria-pressed', x.dataset.ms === msOn); });
+    $$('#mini-select .ms-node').forEach(x => { x.classList.toggle('on', !!msOn && x.dataset.ms === msOn); x.classList.toggle('fade', !!msOn && x.dataset.ms !== msOn); });
+  });
+  $('#roles').innerHTML = H.roles.map(r => `<div class="card role-card"><div class="card-title">${r.who}</div><div class="card-body">${r.what}</div>
+      <div class="role-go">${r.go.map(([id, label], i) => `${i ? '<span class="then">then</span>' : ''}<button class="link-btn" data-go="${id}">${label}</button>`).join('')}</div></div>`).join('');
+  /* ═════ 4.1 Glossary · searchable ═════ */
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const glossHtml = (g, re) => {
+    const mk = s => re ? s.replace(re, m => `<mark>${m}</mark>`) : s;
+    return `<dt>${mk(g.term)}</dt><dd>${mk(g.def)}${g.go ? ` <button class="link-btn" data-go="${g.go[0]}">${g.go[1]}</button>` : ''}</dd>`;
+  };
+  $('#gloss-list').innerHTML = H.glossary.map(g => `<div class="gloss-item" id="${g.id}" data-letter="${g.term[0].toUpperCase()}">${glossHtml(g)}</div>`).join('');
+  const letters = [...new Set(H.glossary.map(g => g.term[0].toUpperCase()))];
+  $('#gloss-letters').innerHTML = letters.map(l => `<button class="gloss-letter" data-letter="${l}" aria-label="Terms starting with ${l}">${l}</button>`).join('');
+  function glossFilter(q) {
+    q = q.trim();
+    const re = q ? new RegExp(esc(q), 'gi') : null;
+    let n = 0;
+    H.glossary.forEach(g => {
+      const el = document.getElementById(g.id);
+      const hit = !q || (g.term + ' ' + g.def).toLowerCase().includes(q.toLowerCase());
+      el.hidden = !hit; if (hit) n++;
+      el.innerHTML = glossHtml(g, hit ? re : null);
+    });
+    $('#gloss-count').textContent = q ? `${n} of ${H.glossary.length} terms` : `${H.glossary.length} terms`;
+    $('#gloss-empty').hidden = n > 0;
+    $('#gloss-letters').hidden = !!q;
+  }
+  $('#gloss-search').addEventListener('input', e => glossFilter(e.target.value));
+  $$('.gloss-letter').forEach(b => b.onclick = () => { const t = $(`.gloss-item[data-letter="${b.dataset.letter}"]`); if (t) toSec(t.id, true); });
+  glossFilter('');
+
+  /* ═════ 1.1 to 1.4 ═════ */
+  $('#goal').textContent = RA.scope.goal;
+  $('#families').innerHTML = RA.scope.families.map(f => flipCard(`<div class="kicker">${f.admin}</div><div class="card-title">${f.name}</div>`, `<div class="card-body">${f.back}</div>`)).join('');
+  bindFlips($('#families'));
+  $('#angelov').innerHTML = RA.angelov.map((a, i) => `<div class="card"><div class="card-num">0${i + 1}</div><div class="card-title">${a.title}</div><div class="card-body">${a.text}</div></div>`).join('');
+
+  renderGraph($('#sh-graph'), RA.stakeholderGraph, n => {
+    if (!n.roles && !n.docs) return n.html || '';   // level labels, level frames and the legend
+    const body = n.roles ? n.roles.map(r => typeof r === 'string' ? `<span class="role">${r}</span>` : `<span class="role secondary">${r.n}</span>`).join('')
+      : n.docs.map(d => `<span class="doc">${d}</span>`).join('');
+    return `<div class="gh">${n.title}</div><div class="gb">${body}</div>`;
+  });
+
+  $('#derive-steps').innerHTML = RA.derive.map(d => `<li class="derive-step"><div class="d-num">${d.n}</div><div class="card-title">${d.title}</div><div class="card-body">${d.text}</div><button class="link-btn" data-go="${d.go}">${d.where}</button></li>`).join('');
+
+  /* ═════ 2.0 Overview · Trust by design ═════ */
+  let activeTC = null;
+  const anchors = t => [`OECD AI Principle ${t.oecd}`, ...t.reg].join(' · ');
+  $('#trust-bar').innerHTML = RA.trust.map(t => `<div class="tc-col" data-tc="${t.id}">
+      ${flipCard(`<div class="tc-id">${t.id}</div><div class="tc-name">${t.name}</div><button class="btn small tc-apply" data-tc="${t.id}"><span class="sym" aria-hidden="true">◎</span><span class="lbl">Highlight in architecture</span></button>`,
+        `<p class="tc-backdef">${t.def}</p><p class="tc-anchors">${anchors(t)}</p>`, 'tc-flip')}</div>`).join('');
+  bindFlips($('#trust-bar'));
+  $$('.tc-apply').forEach(b => b.onclick = e => { e.stopPropagation(); applyTC(activeTC === b.dataset.tc ? null : b.dataset.tc); });
+
+  /* ═════ 2.0 Overview · architecture ═════ */
+  const arch = $('#arch');
+  const ARROW = { interaction: 'events and UI', process: 'task contract', agentic: 'MCP, read-only', semantic: 'data access service' };   // interface between a layer and the next one
+  const SHARED_ROWS = ['process', 'agentic', 'data'];                                                                                  // layers that call the shared services
+  /* each layer head carries the zoom button and the control point of that layer */
+  let html = '';
+  RA.layers.forEach((L, i) => {
+    let main;
+    if (L.id === 'agentic') {
+      const plat = inLayer('agentic').filter(c => c.group === 'platform');
+      const orch = comp('orchestrator'), workers = comp('archetypes'), rest = plat.filter(c => c !== orch && c !== workers);
+      main = `<div class="lb-main lb-agentic"><div class="platform"><div class="platform-head">Agent platform</div>${compBtn(orch, 'wide')}${compBtn(workers, 'wide')}${rest.map(c => compBtn(c)).join('')}</div>
+        <div class="flow-arrow" title="Specialized worker agents call tools, models and other agents only through the gateways">⇅</div>
+        <div class="stack"><div class="platform-head">Gateways</div>${['actiongw', 'modelgw'].map(id => compBtn(comp(id))).join('')}</div></div>`;
+    } else if (L.id === 'process') {
+      main = `<div class="lb-main lb-process">${compBtn(comp('workflow'), 'bar')}${inLayer('process').filter(c => c.id !== 'workflow').map(c => compBtn(c)).join('')}</div>`;
+    } else main = `<div class="lb-main lb-${L.id}">${inLayer(L.id).map(c => compBtn(c)).join('')}</div>`;
+    const arrow = i < RA.layers.length - 1 ? `<span class="bandarrow" title="${ARROW[L.id]}">⇅</span>` : '';
+    html += `<div class="layer-head" data-zone="${L.id}" style="grid-row:${i + 1}"><button class="layer-label" data-zone="${L.id}" aria-label="Zoom into the ${L.name.toLowerCase()}"><b>${L.name}</b><span>${L.sub}</span>${hint('⤢')}</button>${cpOf(L.id) ? compBtn(cpOf(L.id), 'cpslim') : ''}</div>
+      <div class="row-body${SHARED_ROWS.includes(L.id) ? ' ss' : ''}" data-zone="${L.id}" style="grid-row:${i + 1}; grid-column:2"><div class="layer-body">${main}</div>${arrow}</div>`;
+  });
+  html += `<div class="shared" data-zone="shared" style="grid-column:3; grid-row:2 / 6"><div class="shared-head"><b>Shared services</b><span>used across the layers</span></div>
+    <div class="sgroup"><div class="sgroup-label">Deterministic services</div>${compBtn(comp('deterministic'), 'sg')}</div>
+    <div class="sgroup"><div class="sgroup-label">ML models and services</div>${compBtn(comp('ml'), 'sg')}</div></div>`;
+  html += `<div class="control-plane" data-zone="control"><div class="cp-head"><b>Control plane</b><span>shared trust services for every layer</span></div>${RA.cpPhases.flatMap(p => p.svcs).map(id => compBtn(comp(id))).join('')}</div>`;
+  arch.innerHTML = html;
+
+  /* zoom: the chosen layer grows and shows description and key elements, the rest steps back */
+  const LENS = [{ id: 'all', name: 'All layers' }, ...RA.layers.map(L => ({ id: L.id, name: L.short })), { id: 'shared', name: 'Shared services' }, { id: 'control', name: 'Control plane' }];
+  $('#lens').innerHTML = LENS.map(f => `<button class="lens-btn${f.id === 'all' ? ' active' : ''}" data-zone="${f.id}" aria-pressed="${f.id === 'all'}">${f.name}${f.id === 'all' ? '' : ' <span class="sym">⤢</span>'}</button>`).join('');
+  let zoomed = 'all';
+  function zoom(id) {
+    zoomed = id;
+    arch.classList.toggle('zoomed', id !== 'all');
+    arch.classList.toggle('wide-shared', id === 'shared');
+    arch.classList.toggle('wide-control', id === 'control');
+    $$('.lens-btn').forEach(b => { const on = b.dataset.zone === id; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+    $$('[data-zone]', arch).forEach(z => z.classList.toggle('focus', id !== 'all' && z.dataset.zone === id));
+    const target = id === 'all' ? null : $(`.row-body[data-zone="${id}"], .shared[data-zone="${id}"], .control-plane[data-zone="${id}"]`, arch);
+    if (target) target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+  }
+  $$('.lens-btn').forEach(b => b.onclick = () => zoom(zoomed === b.dataset.zone ? 'all' : b.dataset.zone));
+  $$('.layer-label', arch).forEach(l => l.onclick = () => zoom(zoomed === l.dataset.zone ? 'all' : l.dataset.zone));
+
+  function applyTC(id) {
+    activeTC = id;
+    $$('.tc-col').forEach(c => c.classList.toggle('active', c.dataset.tc === id));
+    $$('.tc-apply').forEach(b => { $('.lbl', b).textContent = b.dataset.tc === id ? 'Remove highlight' : 'Highlight in architecture'; b.classList.toggle('active', b.dataset.tc === id); });
+    $$('#arch .comp').forEach(c => c.classList.remove('hl'));
+    const det = $('#tc-detail');
+    if (!id) { arch.classList.remove('filtering'); det.classList.remove('open'); $('#tc-status').textContent = 'No criterion applied.'; $('#tc-clear').hidden = true; return; }
+    const t = RA.trust.find(x => x.id === id);
+    arch.classList.add('filtering');
+    t.comps.forEach(cid => $$(`#arch [data-comp="${cid}"]`).forEach(el => el.classList.add('hl')));
+    det.innerHTML = `<div><h4>Meta-requirements</h4>${tags(t.mrs, 'mr')}</div><div><h4>Design principles</h4>${tags(t.dps)}</div><div><h4>Anchors</h4><div class="card-body">${anchors(t)}</div></div>`;
+    det.classList.add('open');
+    $('#tc-status').innerHTML = `<b class="gold-t">${t.name}</b> · ${new Set($$('#arch .comp.hl').map(e => e.dataset.comp)).size} components carry it`;
+    $('#tc-clear').hidden = false;
+  }
+  $('#tc-clear').onclick = () => applyTC(null);
+
+  /* ═════ 2.1 Anatomy as a loop ═════ */
+  const A = RA.anatomyGraph;
+  const R = A.ring;
+  const polar = (deg, r = R.r) => [R.cx + r * Math.cos(deg * Math.PI / 180), R.cy + r * Math.sin(deg * Math.PI / 180)];
+  const ARCS = [[-63, -12], [12, 63], [117, 168], [192, 243]];   // Sense → Reason → Plan → Act → Sense, clockwise
+  const ringSvg = id => {
+    const arcs = ARCS.map(([a, b], i) => { const [x1, y1] = polar(a), [x2, y2] = polar(b); return `<path class="ring${i === 3 ? ' back' : ''}" d="M${x1} ${y1} A${R.r} ${R.r} 0 0 1 ${x2} ${y2}" marker-end="url(#${id}-ring)"/>`; }).join('');
+    const [lx, ly] = polar(225, R.r + 62);
+    const chk = A.checkpoints.map(([x, y, n]) => `<g class="chk"><circle cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y + .5}">${n}</text></g>`).join('');
+    return `<circle class="ring-track" cx="${R.cx}" cy="${R.cy}" r="${R.r}"/>${arcs}
+      <text class="ring-label" x="${lx}" y="${ly - 8}">${R.label[0]}</text><text class="ring-label" x="${lx}" y="${ly + 8}">${R.label[1]}</text>${chk}`;
+  };
+  const shellNode = { id: 'shell', ...A.shell, cls: 'shell', t: 'Governance shell' };
+  const shellChips = { id: 'shellchips', x: A.shell.x + 20, y: A.shell.y + A.shell.h - 70, w: A.shell.w - 40, h: 56, cls: 'shellchips', items: A.shellItems.map(cap) };
+  renderGraph($('#anat-graph'), { ...A, minW: 1000, svgExtra: ringSvg }, n => n.items ? n.items.map(x => `<span>${x}</span>`).join('') : basicNode(n), [shellNode, shellChips]);
+  $('#anat-tri').innerHTML = `<div class="card"><div class="card-num">Fixed in the archetype</div><ul>${A.fixed.map(x => `<li>${cap(x)}</li>`).join('')}</ul></div>
+    <div class="card"><div class="card-num">Configured in the template</div><ul>${A.configured.map(x => `<li>${cap(x)}</li>`).join('')}</ul></div>
+    <div class="card violet"><div class="card-num">Deliberate deviation</div><div class="card-body">${A.deviation}</div></div>`;
+
+  /* archetypes by responsibility */
+  const AC = RA.archetypeCols;
+  const ax = v => !v ? '<i class="ax none"></i>' : [...v].map(x => `<i class="ax ${x}"></i>`).join('');
+  const axLabel = v => ({ r: 'reads', w: 'writes', rw: 'reads and writes' })[v] || 'no access';
+  const amRow = a => `<button class="am-row" data-arch="${a.id}">
+      <span class="am-name"><b>${a.name}</b><small>${a.resp}</small></span>
+      ${AC.map(([k, n]) => `<span class="am-cell" aria-label="${n}: ${axLabel(a.access[k])}">${ax(a.access[k])}</span>`).join('')}
+      <span class="am-never"><b>Never</b>${a.neverShort}</span>
+      <span class="am-focus">${a.focus}</span>${hint('›')}</button>`;
+  $('#archetypes').innerHTML = `<div class="am-head"><span>Archetype</span>${AC.map(([, n]) => `<span>${n}</span>`).join('')}<span>Constraint</span><span>Oversight focus</span></div>` +
+    ['Coordination', 'Work'].map(g => `<div class="am-group">${g}</div>${RA.archetypes.filter(a => a.group === g).map(amRow).join('')}`).join('');
+
+  const lv = { w: 1300, h: 300, nodes: [
+    { id: 'c1', x: 30, y: 0, w: 270, h: 24, cls: 'cap', t: 'Archetype' }, { id: 'c2', x: 440, y: 0, w: 380, h: 24, cls: 'cap', t: 'Template' }, { id: 'c3', x: 1000, y: 0, w: 280, h: 24, cls: 'cap', t: 'Archetype instance' },
+    { id: 'a', x: 30, y: 104, w: 270, h: 110, cls: 'arche', t: 'Document analysis agent', s: 'responsibility · reads · writes · never · oversight focus' },
+    { id: 't1', x: 440, y: 40, w: 380, h: 66, cls: 'tmpl', t: 'Document analysis · application and evidence', s: 'goal · schema · tools · data scope · model route · autonomy' },
+    { id: 't2', x: 440, y: 128, w: 380, h: 66, cls: 'tmpl', t: 'Document analysis · benefit and entitlement', s: 'same archetype, other process family' },
+    { id: 't3', x: 440, y: 216, w: 380, h: 66, cls: 'tmpl', t: 'Document analysis · register and master data', s: 'same archetype, other process family' },
+    { id: 'i1', x: 1000, y: 44, w: 280, h: 26, cls: 'inst', t: 'one task · one case' }, { id: 'i2', x: 1000, y: 78, w: 280, h: 26, cls: 'inst', t: 'one task · one case' },
+    { id: 'i3', x: 1000, y: 148, w: 280, h: 26, cls: 'inst', t: 'one task · one case' }, { id: 'i4', x: 1000, y: 236, w: 280, h: 26, cls: 'inst', t: 'one task · one case' }
+  ], edges: [
+    { from: 'a', to: 't1', fs: 'r', ts: 'l', label: 'configures' }, { from: 'a', to: 't2', fs: 'r', ts: 'l' }, { from: 'a', to: 't3', fs: 'r', ts: 'l' },
+    { from: 't1', to: 'i1', fs: 'r', ts: 'l', label: 'runs' }, { from: 't1', to: 'i2', fs: 'r', ts: 'l' }, { from: 't2', to: 'i3', fs: 'r', ts: 'l' }, { from: 't3', to: 'i4', fs: 'r', ts: 'l' }
+  ] };
+  renderGraph($('#lvl-graph'), { ...lv, minW: 900 }, basicNode);
+
+  /* ═════ 2.2 Orchestration and interaction ═════ */
+  const IX = RA.interactionGraph;
+  const ixCanvas = renderGraph($('#ix-graph'), { ...IX, minW: 900 }, basicNode);
+  $('#itypes').innerHTML = RA.interactions.map(i => `<button class="itype t-${i.id}" data-type="${i.id}" aria-pressed="false">
+      <span class="itype-head"><i class="sw"></i><b>${i.ch}</b><em>${i.type}</em></span>
+      <span class="itype-k">Contract</span><span class="itype-v">${i.contract}</span>
+      <span class="itype-k">Check</span><span class="itype-v">${i.check}</span>${hint('◎')}</button>`).join('');
+  $('#gates').innerHTML = RA.matrix.gates.map((g, i) => `<div class="gate" data-q="G${i + 1}"><b>${g.n}</b><p>${g.text}</p></div>`).join('');
+  const q = RA.matrix.quads, qc = id => `<div class="qcell" data-q="${id}"><div class="qid">${id}</div><div class="qname">${q[id].name}</div>${q[id].ex.map(x => `<span class="ex">${cap(x)}</span>`).join('')}</div>`;
+  $('#quad').innerHTML = qc('Q1') + qc('Q4') + qc('Q2') + qc('Q3');
+  const EX = RA.example;
+  $('#example-head').textContent = 'B · Example · ' + EX.title;
+  $('#example').innerHTML = `<div class="ex-strip">${EX.steps.map(s => `<button class="ex-step" data-step="${s.n}" aria-pressed="false"><span class="ex-n">${s.n}</span><span class="ex-title">${s.step}</span><span class="mode">${s.mode}</span>${hint('◎')}</button>`).join('')}</div><div class="ex-detail" id="ex-detail" aria-live="polite"></div>`;
+  let ixType = null, ixStep = null;
+  function ixApply() {
+    const st = ixStep && EX.steps.find(s => s.n === ixStep);
+    $$('.itype').forEach(b => { const on = b.dataset.type === ixType; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+    $$('.ex-step').forEach(b => { const on = +b.dataset.step === ixStep; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+    $('#ex-detail').innerHTML = st ? [['Steered by', st.steer], ['Works', st.works], ['Interaction', st.via], ['Control', st.control]].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')
+      : '<p class="caption">No step selected. Each step shows who steers, who works, which interaction carries it and which control applies.</p>';
+    markEdges(ixCanvas, p => ixType ? p.dataset.type === ixType : st ? st.edges.includes(p.dataset.eid) : null);
+    $$('.dgm-node', ixCanvas).forEach(n => { n.classList.toggle('on', !!st && st.nodes.includes(n.dataset.id)); n.classList.toggle('fade', !!st && !st.nodes.includes(n.dataset.id)); });
+    $$('[data-q]').forEach(c => c.classList.toggle('on', !!st && c.dataset.q === st.q));
+    $('.quad').classList.toggle('picking', !!st);
+  }
+  ixApply();
+  $$('.itype').forEach(b => b.onclick = () => { ixType = ixType === b.dataset.type ? null : b.dataset.type; ixStep = null; ixApply(); });
+  $$('.ex-step').forEach(b => b.onclick = () => { ixStep = ixStep === +b.dataset.step ? null : +b.dataset.step; ixType = null; ixApply(); });
+
+  /* ═════ 2.3 Control plane ═════ */
+  const CW = 1460, BH = 150, BG = 14;
+  const cpNodes = [], cpEdges = [];
+  cpNodes.push({ id: 'h-l', x: 0, y: 0, w: 620, h: 26, cls: 'head', t: 'Control point per layer · enforces' });
+  cpNodes.push({ id: 'h-r', x: 900, y: 0, w: 560, h: 26, cls: 'head', t: 'Control plane services · decide' });
+  RA.layers.forEach((L, i) => {
+    const y = 36 + i * (BH + BG);
+    cpNodes.push({ id: 'band-' + L.id, x: 0, y, w: 620, h: BH, cls: 'band', t: L.short });
+    cpNodes.push({ id: cpOf(L.id).id, x: 170, y: y + 10, w: 440, h: BH - 20, cls: 'cpn', comp: cpOf(L.id) });
+  });
+  const cpH = 36 + 5 * (BH + BG) - BG;
+  const PH = 24, PG = 8, GG = 16, SG = 8;           // phase label height, gap under it, gap between groups, gap between services
+  const nSvc = RA.cpPhases.reduce((s, p) => s + p.svcs.length, 0);
+  const svcH = (cpH - 36 - RA.cpPhases.length * (PH + PG) - (RA.cpPhases.length - 1) * GG - (nSvc - RA.cpPhases.length) * SG) / nSvc;
+  const cpOrder = [];
+  let yy = 36;
+  RA.cpPhases.forEach((p, gi) => {
+    cpNodes.push({ id: 'ph' + gi, x: 900, y: yy, w: 560, h: PH, cls: 'phase', t: p.name });
+    yy += PH + PG;
+    p.svcs.forEach((sid, k) => { cpOrder.push(sid); cpNodes.push({ id: sid, x: 900, y: yy, w: 560, h: svcH, cls: 'svc' + (gi === 2 ? ' obs' : ''), comp: comp(sid), phaseName: p.name }); yy += svcH + (k < p.svcs.length - 1 ? SG : 0); });
+    yy += GG;
+  });
+  RA.cpRelations.forEach((r, i) => { const n = RA.cpRelations.filter(x => x.s === r.s).indexOf(r) + 1, m = RA.cpRelations.filter(x => x.s === r.s).length;
+    cpEdges.push({ from: r.s, to: r.cp, fs: 'l', ts: 'r', fo: n / (m + 1), to_: .2 + .17 * (RA.cpRelations.filter(x => x.cp === r.cp).indexOf(r)), mx: 660 + i * 18, label: r.label, hideLabel: true }); });
+  RA.layers.forEach((L, i) => cpEdges.push({ from: cpOf(L.id).id, to: 'observability', fs: 'r', ts: 'l', fo: .9, to_: .15 + i * .17, mx: 650 - i * 6 + 230, cls: 'dash', label: 'traces', hideLabel: true }));
+  cpEdges.push({ from: 'observability', to: 'compliance', fs: 'b', ts: 't', label: 'evidence for obligations', hideLabel: true });
+  // the generic engine reads n.comp as a component id, so keep the object under another key
+  cpNodes.forEach(n => { if (n.comp) { n.c = n.comp; delete n.comp; } });
+  const cpCanvas = renderGraph($('#cp-graph'), { w: CW, h: cpH + 4, minW: 960, nodes: cpNodes, edges: cpEdges }, n => {
+    if (!n.c) return `<div class="t">${n.t}</div>`;
+    if (n.c.kind === 'cp') return `<div class="t">Control point</div><div class="ks">${keyNames(n.c).map(k => `<span class="k">${k}</span>`).join('')}</div>${hint('◎')}`;
+    return `<div class="q">${n.c.question}</div><div class="t">${n.c.name}${n.c.phase !== n.phaseName ? ` <span class="ph">${n.c.phase.toLowerCase()}</span>` : ''}</div>${hint('◎')}`;
+  });
+  $('#call-strip').innerHTML = RA.callLife.map((s, i) => `<li><button class="call-step" data-svc="${s.svc}"><span class="cs-n">${i + 1}</span><span class="cs-q">${s.q}</span><span class="cs-name">${s.name}</span><span class="cs-text">${s.text}</span>${hint('◎')}</button></li>`).join('');
+  function cpSelect(id) {
+    const edges = cpEdges.map((e, i) => ({ ...e, i })).filter(e => e.from === id || e.to === id);
+    const rel = new Set(edges.flatMap(e => [e.from, e.to]));
+    $$('.cpn, .svc', cpCanvas).forEach(n => { const nid = n.dataset.id; n.classList.toggle('sel', nid === id); n.classList.toggle('rel', nid !== id && rel.has(nid)); n.classList.toggle('fade', !rel.has(nid) && nid !== id); });
+    const on = new Set(edges.map(e => String(e.i)));
+    markEdges(cpCanvas, p => on.has(p.dataset.i));
+    $$('text.el', cpCanvas).forEach(t => t.classList.toggle('hidden', !on.has(t.dataset.i)));
+    $$('.call-step').forEach(b => b.classList.toggle('active', b.dataset.svc === id));
+    const c = comp(id);
+    const lines = edges.map(e => {
+      const other = comp(e.from === id ? e.to : e.from);
+      const oname = other.kind === 'cp' ? `control point ${layerName(other.layer).replace(' layer', '').toLowerCase()}` : other.name;
+      return e.from === id ? `<li>→ <b>${oname}</b> · ${e.label}</li>` : `<li>← <b>${oname}</b> · ${e.label}</li>`;
+    }).join('');
+    const isCp = c.kind === 'cp';
+    $('#cp-detail').innerHTML = `<div class="card"><div class="card-num">${isCp ? layerName(c.layer) : 'Control plane service · ' + c.phase}</div>
+        ${isCp ? '' : `<div class="cp-q">${c.question}</div>`}
+        <div class="card-title" style="font-size:var(--fs-lead)">${isCp ? 'Control point' : c.name}</div><div class="card-body" style="margin-bottom:12px">${c.desc}</div><ul class="rel-list">${lines}</ul></div>
+      <div class="card">${isCp ? '' : `<div class="fail"><b>When the check fails</b>${c.onFail}</div>`}<div class="card-num" style="margin-top:${isCp ? 0 : 14}px">Key elements</div>${keyList(c)}
+        <button class="link-btn" data-comp-ref="${c.id}" style="margin-top:12px">Open the full record ›</button></div>`;
+  }
+  $$('.cpn, .svc', cpCanvas).forEach(n => { n.setAttribute('role', 'button'); n.tabIndex = 0; n.onclick = () => cpSelect(n.dataset.id); });
+  $$('.call-step').forEach(b => b.onclick = () => cpSelect(b.dataset.svc));
+  cpSelect('registry');
+
+  /* ═════ 2.4 Data and semantics ═════ */
+  const dg = { w: 1400, h: 450, nodes: [
+    { id: 'ag', x: 20, y: 30, w: 230, h: 86, comp: 'archetypes', cls: 'dn', t: 'Specialized worker agents', s: 'read only what the step needs' },
+    { id: 'cca', x: 340, y: 30, w: 240, h: 86, comp: 'ctxassembly', cls: 'dn', t: 'Case context assembly', s: 'reduced to the step’s purpose' },
+    { id: 'ret', x: 340, y: 148, w: 240, h: 84, comp: 'retrieval', cls: 'dn', t: 'Retrieval service', s: 'knowledge and case index · citations' },
+    { id: 'lrb', x: 340, y: 262, w: 240, h: 72, comp: 'legalrules', cls: 'dn', t: 'Legal rule base', s: 'versions · validity dates' },
+    { id: 'das', x: 680, y: 30, w: 250, h: 86, comp: 'dataaccess', cls: 'dn', t: 'Data access service', s: 'pseudonymizes before any model call' },
+    { id: 'ing', x: 680, y: 170, w: 250, h: 86, comp: 'retrieval', cls: 'dn', t: 'Ingestion', s: 'only write path to rules and indexes · carries erasures' },
+    { id: 'ls', x: 1060, y: 30, w: 310, h: 86, cls: 'ls', t: 'Leading systems', s: 'e-file · specialist applications · registers' },
+    { id: 'ws', x: 1060, y: 170, w: 310, h: 86, comp: 'docstore', cls: 'dn', t: 'Working stores', s: 'document store · agent-generated data · with retention' },
+    { id: 'ev', x: 1060, y: 320, w: 310, h: 76, comp: 'observability', cls: 'dn', t: 'Evidence store', s: 'metadata and references only' },
+    { id: 'semlbl', x: 340, y: 360, w: 240, h: 30, cls: 'lblc', t: 'Semantic layer · read-only' },
+    { id: 'datalbl', x: 680, y: 360, w: 250, h: 30, cls: 'lblc', t: 'Data layer' }
+  ], edges: [
+    { from: 'cca', to: 'ag', fs: 'l', ts: 'r', label: 'read' },
+    { from: 'ret', to: 'ag', fs: 'l', ts: 'r', to_: .8, label: 'read' },
+    { from: 'das', to: 'cca', fs: 'l', ts: 'r', label: 'facts of the case' },
+    { from: 'ls', to: 'das', fs: 'l', ts: 'r', fo: .3, to_: .3, label: 'read via API' },
+    { from: 'das', to: 'ls', fs: 'r', ts: 'l', fo: .75, to_: .75, cls: 'gold', label: 'write case record' },
+    { from: 'ing', to: 'ret', fs: 'l', ts: 'r', label: 'update indexes' },
+    { from: 'ing', to: 'lrb', fs: 'l', ts: 'r', fo: .8, label: 'new rule versions' },
+    { from: 'ws', to: 'ing', fs: 'l', ts: 'r' },
+    { from: 'ag', to: 'ev', fs: 'b', ts: 'l', fo: .5, to_: .5, cls: 'dash', label: 'traces' }
+  ] };
+  renderGraph($('#data-graph'), { ...dg, minW: 1000 }, basicNode);
+
+  /* ═════ 3.1 Process ═════ */
+  const P = RA.processGraph;
+  const grp = { id: 'grp', ...P.group, cls: 'grpbox' };
+  const pCanvas = renderGraph($('#proc-graph'), { ...P, minW: 1100 }, basicNode, [grp]);
+  function procSel(id) {
+    $$('.dgm-node', pCanvas).forEach(n => n.classList.toggle('sel', n.dataset.id === id));
+    const n = P.nodes.find(x => x.id === id);
+    $('#proc-detail').innerHTML = `<div class="card"><div class="card-num">${n.n ? n.n + ' in total' : 'Step'}</div><div class="card-title">${n.t}</div><div class="card-body">${P.detail[id]}</div></div>${n.go ? `<button class="link-btn" data-go="${n.go}">Open this part</button>` : ''}`;
+  }
+  P.nodes.filter(n => P.detail[n.id]).forEach(n => { const el = $(`[data-id="${n.id}"]`, pCanvas); el.classList.add('click'); el.insertAdjacentHTML('beforeend', hint('◎')); el.onclick = () => procSel(n.id); });
+  procSel('dp');
+
+  /* ═════ 3.2 Click tree ═════ */
+  const sel = { pillar: 'Trust', mr: null, dp: null, ad: null };
+  const dpsOfMR = m => RA.mrdp[m] || [];
+  const compsOfDP = d => RA.components.filter(c => c.dps.includes(d)).map(c => c.id);
+  function reach() {
+    if (sel.ad) return RA.components.filter(c => c.ads.includes(sel.ad)).map(c => c.id);  // AD is already bound to the DP by the previous column
+    if (sel.dp) return compsOfDP(sel.dp);
+    const mrs = sel.mr ? [sel.mr] : RA.mrs.filter(m => m.pillar === sel.pillar).map(m => m.id);
+    return [...new Set(mrs.flatMap(dpsOfMR).flatMap(compsOfDP))];
+  }
+  function renderTree() {
+    const cn = (cls, lvl, id, cid, nm, on) => `<button class="cn ${cls}${on ? ' sel' : ''}" data-l="${lvl}" data-v="${id}"><div class="cid">${cid}</div><div class="cnm">${nm}</div></button>`;
+    const col1 = RA.pillars.map(p => cn('pil', 'pillar', p.id, '', p.id, sel.pillar === p.id)).join('');
+    const col2 = RA.mrs.filter(m => m.pillar === sel.pillar).map(m => cn('mr', 'mr', m.id, m.id, m.title, sel.mr === m.id)).join('');
+    const col3 = sel.mr ? dpsOfMR(sel.mr).map(d => cn('dp', 'dp', d, d, dp(d).title, sel.dp === d)).join('') : '';
+    let col4 = '', col5 = '';
+    if (sel.dp) {
+      const ads = RA.ads.filter(a => a.dps.includes(sel.dp));
+      col4 = ads.length ? ads.map(a => cn('ad', 'ad', a.id, a.id, a.title, sel.ad === a.id)).join('') : `<div class="cn direct" data-v="direct"><div class="cid" style="color:var(--text-muted)">no decision</div><div class="cnm">leads straight to its components</div></div>`;
+      col5 = reach().map(cid => { const c = comp(cid); return cn('cmp', 'comp', cid, layerOf(c).replace(' layer', ''), c.kind === 'cp' ? 'Control point' : c.name, false); }).join('');
+    }
+    const hintT = t => `<p class="empty">${t}</p>`;
+    $('#ctree').innerHTML = `
+      <div class="ccol" data-c="1"><h4>Pillar</h4>${col1}</div>
+      <div class="ccol" data-c="2"><h4>Meta-requirements</h4>${col2}</div>
+      <div class="ccol" data-c="3"><h4>Design principles</h4>${col3 || hintT('Select a meta-requirement')}</div>
+      <div class="ccol" data-c="4"><h4>Decisions</h4>${col4 || hintT('Select a principle')}</div>
+      <div class="ccol" data-c="5"><h4>Components</h4>${col5}</div><svg></svg>`;
+    $$('#ctree .cn[data-l]').forEach(b => b.onclick = () => {
+      const l = b.dataset.l, v = b.dataset.v;
+      if (l === 'comp') return showComp(v);
+      if (l === 'pillar') Object.assign(sel, { pillar: v, mr: null, dp: null, ad: null });
+      if (l === 'mr') Object.assign(sel, { mr: sel.mr === v ? null : v, dp: null, ad: null });
+      if (l === 'dp') Object.assign(sel, { dp: sel.dp === v ? null : v, ad: null });
+      if (l === 'ad') sel.ad = sel.ad === v ? null : v;
+      renderTree();
+    });
+    requestAnimationFrame(drawTreeLines);
+    renderMinimap();
+    const info = sel.ad ? showInfo('ad') : sel.dp ? showInfo('dp') : sel.mr ? showInfo('mr') : '';
+    $('#ctree-info').innerHTML = info;
+  }
+  function showInfo(level) {
+    if (level === 'mr') { const m = mr(sel.mr); return `<div class="card"><div class="card-num" style="color:var(--mint)">${m.id}</div><div class="card-body">${m.text}</div></div>`; }
+    if (level === 'dp') { const d = dp(sel.dp); return `<div class="card"><div class="card-num">${d.id} · ${d.title}</div><div class="card-body">${d.principle}</div><button class="link-btn" style="margin-top:10px" data-ref="${d.id}">Full principle ›</button></div>`; }
+    const a = ad(sel.ad); return `<div class="card"><div class="card-num" style="color:var(--violet)">${a.id} · ${a.title}</div><div class="card-body">${a.decided}</div><div class="caption" style="margin-top:6px">Rejected · ${a.rejected}</div></div>`;
+  }
+  function drawTreeLines() {
+    const tree = $('#ctree'), svg = $('svg', tree); if (!svg) return;
+    const box = tree.getBoundingClientRect();
+    let d = '';
+    for (let c = 1; c < 5; c++) {
+      const from = $(`.ccol[data-c="${c}"] .cn.sel`, tree) || (c === 4 ? $('.ccol[data-c="4"] .cn.direct', tree) : null);
+      if (!from) continue;
+      const fr = from.getBoundingClientRect();
+      const x1 = fr.right - box.left, y1 = fr.top + fr.height / 2 - box.top;
+      $$(`.ccol[data-c="${c + 1}"] .cn`, tree).forEach(t => {
+        const tr = t.getBoundingClientRect();
+        const x2 = tr.left - box.left, y2 = tr.top + tr.height / 2 - box.top, mx = (x1 + x2) / 2;
+        d += `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2} `;
+      });
+    }
+    svg.innerHTML = `<path d="${d}"/>`;
+  }
+  window.addEventListener('resize', () => requestAnimationFrame(drawTreeLines));
+  function renderMinimap() {
+    const on = new Set(reach());
+    const lay = [...RA.layers.map(l => [l.id, l.short]), ['shared', 'Shared services'], ['control', 'Control plane']];
+    $('#minimap').innerHTML = `<h4>Reached components · ${on.size}</h4>` + lay.map(([id, name]) => `<div class="mm-layer ${id === 'control' ? 'ctl' : ''}"><span>${name}</span><div class="mm-pills">${RA.components.filter(c => (c.cross ? 'shared' : c.layer) === id).map(c => `<span class="mm${on.has(c.id) ? ' on' : ''}" data-comp="${c.id}" role="button" tabindex="0">${c.kind === 'cp' ? 'Control point' : c.name}</span>`).join('')}</div></div>`).join('');
+  }
+  renderTree();
+
+  /* ═════ 3.3 Matrix ═════ */
+  const pillars = RA.pillars.map(p => p.id);
+  const dpIds = RA.dps.map(d => d.id);
+  let mx = `<thead><tr><th style="text-align:left">Meta-requirement</th>${dpIds.map(d => `<th data-col="${d}" data-ref="${d}" title="${dp(d).title}">${d}</th>`).join('')}</tr></thead><tbody>`;
+  pillars.forEach(p => {
+    mx += `<tr class="pillar"><td colspan="${dpIds.length + 1}">${p}</td></tr>`;
+    RA.mrs.filter(m => m.pillar === p).forEach(m => { mx += `<tr><th data-ref="${m.id}"><b>${m.id}</b>${m.title}</th>${dpIds.map(d => `<td data-col="${d}" class="${RA.mrdp[m.id].includes(d) ? 'x' : ''}"></td>`).join('')}</tr>`; });
+  });
+  $('#mx').innerHTML = mx + '</tbody>';
+  $('#mx').addEventListener('mouseover', e => {
+    const cell = e.target.closest('td, th'); $$('#mx .hov').forEach(x => x.classList.remove('hov')); if (!cell) return;
+    const col = cell.dataset.col; if (col) $$(`#mx [data-col="${col}"]`).forEach(x => x.classList.add('hov'));
+    const row = cell.closest('tbody tr'); if (row && !row.classList.contains('pillar')) $$('td, th', row).forEach(x => x.classList.add('hov'));
+  });
+  $('#mx').addEventListener('mouseleave', () => $$('#mx .hov').forEach(x => x.classList.remove('hov')));
+
+  /* ═════ Navigation ═════ */
+  const chapters = $$('.chapter');
+  const scroll = $('#scroll');
+  let curCh = null, curSecIdx = 0;
+  $('#tabs').innerHTML = chapters.map(ch => `<button class="tab" data-ch="${ch.dataset.ch}"><b>${ch.dataset.ch}</b><span>${ch.dataset.title}</span></button>`).join('');
+  $$('.tab').forEach(t => t.onclick = () => go(t.dataset.ch));
+  const secs = () => $$('.sec', $(`.chapter[data-ch="${curCh}"]`));
+  function go(ch, secId, smooth) {
+    if (ch !== curCh) {
+      curCh = ch;
+      chapters.forEach(c => c.classList.toggle('active', c.dataset.ch === ch));
+      $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.ch === ch));
+      const chapEl = $(`.chapter[data-ch="${ch}"]`);
+      $('#rail-kicker').textContent = 'Chapter ' + ch;
+      $('#rail-title').textContent = chapEl.dataset.title;
+      $('#rail-nav').innerHTML = secs().map(s => `<li><button class="rail-btn${s.dataset.sub ? ' sub' : ''}" data-sec="${s.id}"><div class="rail-num">${s.dataset.num}</div><div class="rail-name">${s.dataset.name}</div></button></li>`).join('');
+      $$('.rail-btn').forEach(b => b.onclick = () => toSec(b.dataset.sec, true));
+      scroll.style.scrollBehavior = 'auto'; scroll.scrollTop = 0; scroll.style.scrollBehavior = '';
+      if (ch === '3') requestAnimationFrame(drawTreeLines);
+    }
+    if (secId) toSec(secId, smooth); else onScroll();
+  }
+  /* works for sections and for anchors inside a section */
+  function toSec(id, smooth) {
+    const el = document.getElementById(id); if (!el) return;
+    const top = el.classList.contains('sec') ? el.offsetTop : el.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop - 24;
+    scroll.scrollTo({ top, behavior: smooth && !reduced() ? 'smooth' : 'instant' });
+  }
+  function onScroll() {
+    const list = secs(); if (!list.length) return;
+    const y = scroll.scrollTop + scroll.clientHeight * 0.3;
+    let cur = list[0];
+    list.forEach(s => { if (s.offsetTop <= y) cur = s; });
+    if (scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 4) cur = list[list.length - 1];
+    $$('.rail-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === cur.id));
+    const max = scroll.scrollHeight - scroll.clientHeight;
+    $('#progress').style.width = (max > 0 ? scroll.scrollTop / max * 100 : 100) + '%';
+    curSecIdx = list.indexOf(cur);
+    $('#prev').disabled = curSecIdx === 0 && curCh === '1';
+    $('#next').disabled = curSecIdx === list.length - 1 && curCh === String(chapters.length);
+    if (location.hash !== '#' + cur.id) history.replaceState(null, '', '#' + cur.id);
+  }
+  scroll.addEventListener('scroll', onScroll, { passive: true });
+  $('#prev').onclick = () => { const l = secs(); if (curSecIdx > 0) toSec(l[curSecIdx - 1].id, true); else if (+curCh > 1) { go(String(+curCh - 1)); const pl = secs(); toSec(pl[pl.length - 1].id); } };
+  $('#next').onclick = () => { const l = secs(); if (curSecIdx < l.length - 1) toSec(l[curSecIdx + 1].id, true); else if (+curCh < chapters.length) go(String(+curCh + 1)); };
+  $('#nav-toggle').onclick = () => { const c = $('#shell').classList.toggle('nav-collapsed'); $('#nav-toggle').textContent = c ? '›' : '‹'; setTimeout(drawTreeLines, 260); };
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return; const t = document.getElementById(g.dataset.go); if (!t) return; closeDrawer(); go(t.closest('.chapter').dataset.ch, t.id, true); });
+
+  const startSec = location.hash && document.getElementById(location.hash.slice(1));
+  if (startSec && startSec.closest('.chapter')) { go(startSec.closest('.chapter').dataset.ch, startSec.id); setTimeout(() => toSec(startSec.id), 150); }
+  else go('1');
+})();
+</script>
+</body>
+</html>
