@@ -3,7 +3,7 @@
    (pages 01 to 08, 10 and 16), Figure_5.2.1_Stakeholders_and_roles.drawio, the RA design process and the reviews up to v0.11.
    Meta-requirements and design principles follow the wording of Sections 5.3 and 5.4 of the thesis.
    Last update December 2026.
-   The decision log RA.ods moved to README_DecisionLog.md in v0.9. Edit content here. index.html only renders it. */
+   Edit content here. index.html only renders it. */
 
 const RA = {};
 

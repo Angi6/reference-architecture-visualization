@@ -4,10 +4,10 @@
    Only tokens that the deck does not define live here. v0.9 · liquid glass. */
 
 /* ── Font · self-hosted Ubuntu. 600 and 800 map to 700. ── */
-@font-face { font-family:'Ubuntu'; src:url('fonts/Ubuntu-Light.ttf') format('truetype'); font-weight:300; font-style:normal; font-display:swap; }
-@font-face { font-family:'Ubuntu'; src:url('fonts/Ubuntu-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
-@font-face { font-family:'Ubuntu'; src:url('fonts/Ubuntu-Medium.ttf') format('truetype'); font-weight:500; font-style:normal; font-display:swap; }
-@font-face { font-family:'Ubuntu'; src:url('fonts/Ubuntu-Bold.ttf') format('truetype'); font-weight:600 800; font-style:normal; font-display:swap; }
+@font-face { font-family:'Ubuntu'; src:url('../fonts/Ubuntu-Light.ttf') format('truetype'); font-weight:300; font-style:normal; font-display:swap; }
+@font-face { font-family:'Ubuntu'; src:url('../fonts/Ubuntu-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Ubuntu'; src:url('../fonts/Ubuntu-Medium.ttf') format('truetype'); font-weight:500; font-style:normal; font-display:swap; }
+@font-face { font-family:'Ubuntu'; src:url('../fonts/Ubuntu-Bold.ttf') format('truetype'); font-weight:600 800; font-style:normal; font-display:swap; }
 
 :root {
   --bg-base:#040b18;
